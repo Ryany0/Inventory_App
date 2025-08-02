@@ -1,0 +1,22 @@
+<html>
+    <body>
+        <a href="/add/store"><button>Add Store</button></a>
+        <form action="/store">
+            <label for="store">Store: </label>
+            <input type="text" name="store">
+            <button type="submit">Search</button>
+        </form>
+
+        <table>
+            <tr>
+                Store Name
+            </tr>
+            <% stores.forEach(store => { %>
+                <tr>
+                    <td><%= store.name %></td>
+                    <td><a href="/store/<%= store.id %>"><button>Change</button></a></td>
+                </tr>
+            <% }); %>
+        </table>
+    </body>
+</html>

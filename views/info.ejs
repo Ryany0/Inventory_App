@@ -1,0 +1,50 @@
+<html>
+    <body>
+        <%- include("./errors") %>
+        <form action="/info/update/store" method="post">
+            <input type="hidden" name="storeId" value="<%= data.store_id %>">
+            <input type="hidden" name="pastryId" value="<%= data.pastry_id %>">
+
+            <label for="newStore">Store name: </label>
+            <select name="newStore" id="newStore">
+                <option value="<%= currStore.id %>"><%= currStore.name %></option>
+                <% storeList.forEach(store => { %>
+                    <option value="<%= store.id %>"><%= store.name %></option> 
+                <% }); %>
+            </select>
+
+            <button type="submit">Change</button>
+        </form>
+
+        <form action="/info/update/pastry" method="post">
+            <input type="hidden" name="storeId" value="<%= data.store_id %>">
+            <input type="hidden" name="pastryId" value="<%= data.pastry_id %>">
+
+            <label for="newPastry">Pastry: </label>
+            <select name="newPastry" id="newPastry">
+                <option value="<%= currPastry.id %>"><%= currPastry.name %></option>
+                <% pastryList.forEach(pastry => { %>
+                    <option value="<%= pastry.id %>"><%= pastry.name %></option> 
+                <% }); %>
+            </select>
+
+            <button type="submit">Change</button>
+        </form>
+
+        <form action="/info/update" method="post">
+            <input type="hidden" name="storeId" value="<%= data.store_id %>">
+            <input type="hidden" name="pastryId" value="<%= data.pastry_id %>">
+
+            <label for="stock">Stock: </label>
+            <input type="number" name="newStock" value="<%= data.stock %>">
+            <button type="submit">Change</button>
+        </form>
+
+        <form action="/info/delete" method="post">
+            <input type="hidden" name="storeId" value="<%= data.store_id %>">
+            <input type="hidden" name="pastryId" value="<%= data.pastry_id %>">
+            
+            <button type="submit">delete</button>
+        </form>
+    </body>
+</html>

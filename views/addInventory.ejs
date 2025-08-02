@@ -1,0 +1,36 @@
+<html>
+    <head>
+
+    </head>
+    <body>
+        <a href="/add/store"><button>Add Store</button></a>
+        <a href="/add/pastry"><button>Add Pastry</button></a>
+
+        <div>
+            <%- include("./errors") %>
+            <h2>Add inventory</h2>
+            <form action="/add" method="post">
+                <label for="storeSelect">Select a store to add</label>
+                <select name="storeSelect" id="storeSelect" required>
+                    <option value="">--</option>
+                    <% stores.forEach(store => { %>
+                        <option value="<%= store.id %>"><%= store.name %></option> 
+                    <% }); %>
+                </select>
+
+                <label for="pastrySelect">Select a Pastry to add</label>
+                <select name="pastrySelect" id="pastrySelect" required>
+                    <option value="">--</option>
+                    <% pastries.forEach(pastry => { %>
+                        <option value="<%= pastry.id %>"><%= pastry.name %></option>
+                    <% }) %>
+                </select>
+
+                <label for="stock">Available Stock</label>
+                <input type="number" name="stock" id="stock" required>
+
+                <button type="submit">Add</button>
+            </form>
+        </div>
+    </body>
+</html>

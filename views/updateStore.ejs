@@ -1,0 +1,19 @@
+<html>
+    <body>
+        <form action="/store/update" method="post">
+            <input type="hidden" name="storeId" value="<%= store.id %>">
+            <input type="hidden" name="storeName" value="<%= store.name %>">
+
+            <label for="store">Store name: </label>
+            <input type="text" name="newStoreName" value="<%= store.name %>">
+
+            <button type="submit">Change</button>
+        </form>
+
+        <form action="/store/delete" method="post">
+            <input type="hidden" name="storeId" value="<%= store.id %>">
+
+            <button type="submit">delete</button>
+        </form>
+    </body>
+</html>

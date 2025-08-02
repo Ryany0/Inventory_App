@@ -1,0 +1,23 @@
+<html>
+    <body>
+        <form action="/pastry/update" method="post">
+            <input type="hidden" name="pastryId" value="<%= pastry.id %>">
+            <input type="hidden" name="pastryName" value="<%= pastry.name %>">
+            <input type="hidden" name="price" value="<%= pastry.price %>">
+
+            <label for="store">Pastry name: </label>
+            <input type="text" name="newPastryName" value="<%= pastry.name %>">
+
+            <label for="store">Price: </label>
+            <input type="text" name="newPrice" value="<%= pastry.price %>">
+
+            <button type="submit">Change</button>
+        </form>
+
+        <form action="/pastry/delete" method="post">
+            <input type="hidden" name="pastryId" value="<%= pastry.id %>">
+
+            <button type="submit">delete</button>
+        </form>
+    </body>
+</html>

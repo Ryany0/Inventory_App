@@ -1,0 +1,12 @@
+<html>
+    <head></head>
+    <body>
+        <%- include("errors.ejs") %>
+        <form action="/add/store" method="post">
+            <label for="newStore">Store Name: </label>
+            <input type="text" name="newStore" id="newStore" required>
+
+            <button type="submit">Add</button>
+        </form>
+    </body>
+</html>

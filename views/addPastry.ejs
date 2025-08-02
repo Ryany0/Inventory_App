@@ -1,0 +1,15 @@
+<html>
+    <head></head>
+    <body>
+        <%- include("errors.ejs") %>
+        <form action="/add/pastry" method="post">
+            <label for="newPastry">Pastry Name: </label>
+            <input type="text" name="newPastry" id="newPastry" required>
+
+            <label for="newPrice">Price: </label>
+            <input type="number" name="newPrice" id="newPrice" step="0.01" required>
+
+            <button type="submit">Add</button>
+        </form>
+    </body>
+</html>

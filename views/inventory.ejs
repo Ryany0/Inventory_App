@@ -1,0 +1,35 @@
+<html>
+    <head>
+        <title><%= title %></title>
+    </head>
+    <body>
+
+        <%- include("filters") %>
+        <div>
+            <a href="/store"><button>Stores</button></a>
+            <a href="/pastry"><button>Pastry</button></a>
+        </div>
+        <div>
+            <a href="/add"><button>Add Stock</button></a>
+        </div>
+        <table>
+            <tr>
+                <% keys.forEach(key => {%> 
+                    <th><%= key %></th>
+                <%}); %>
+            </tr>
+            <% inventory.forEach(item => { %>
+                <tr>
+                    <% keys.forEach(key => { %> 
+                        <td><%= item[key] %></td>
+                    <%}) %>
+                    <td>
+                        <a href="/info/<%= item.store %>/<%= item.pastry %>">
+                            <button>Info</button>
+                        </a>
+                    </td>
+                </tr>
+            <% }); %>
+        </table>
+    </body>
+</html>
